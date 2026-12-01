@@ -11,26 +11,25 @@
 <meta name="theme-color" content="#12110F">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%2312110F'/><circle cx='16' cy='19' r='5' fill='%23E4572E'/></svg>">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=1">
-<link rel="stylesheet" href="/assets/inner.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/inner.css?v=2">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},6000)</script>
 <style>
-#surface{top:0;right:-14vw;width:68vw;height:100%;-webkit-mask-image:radial-gradient(ellipse 56% 56% at 58% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 56% 56% at 58% 50%,#000 50%,transparent 100%)}
-@media (max-width:900px){
-  #surface{right:-30vw;width:140vw;top:auto;bottom:0;height:56%}
-  .ihero{align-items:flex-start;padding-bottom:52vh}
-}
+.ttl{font-size:clamp(2.8rem,5.4vw,5.2rem);margin-top:18px}
+.col p.body{margin-top:20px;font-size:1.06rem}
+.col .stackline{margin-top:18px}
 </style>
 </head>
 <body data-theme="dark">
 <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="progress" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
 
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="/" data-magnetic=".3"><span class="logo-mark">KN</span><span>Kartik Nagani</span></a>
     <ul>
-      <li><a href="#projects"><span data-t="Projects">Projects</span></a></li>
+      <li><a href="#measured"><span data-t="Projects">Projects</span></a></li>
       <li><a href="#built"><span data-t="Products">Products</span></a></li>
       <li><a href="#work"><span data-t="Work">Work</span></a></li>
       <li><a href="#stack"><span data-t="Stack">Stack</span></a></li>
@@ -41,44 +40,45 @@
 </header>
 
 <main>
-<section class="ihero" data-theme-section="dark" aria-label="Intro">
-  <canvas id="surface" class="scene" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="copy">
-      <p class="eyebrow" data-reveal="fade">AI engineer · Amberflux EdgeAI</p>
-      <h1 class="display" data-split>I build LLM systems and test them until they <em class="o">hold up.</em></h1>
-      <p class="lede" data-reveal style="--d:.3s">I'm Kartik, a <b>Python AI and backend developer</b> at Amberflux EdgeAI. I fine-tune small models, build RAG apps, write the evals that show where they break, and ship them on serverless infra like AWS Lambda and Modal.</p>
-      <div class="ctas" data-reveal style="--d:.45s">
-        <a class="btn solid" href="mailto:kartiknagani17@gmail.com" data-magnetic>Email me <span class="arr">→</span></a>
-        <a class="btn" href="/ai/Kartik_Nagani_AI_Engineer_Resume.pdf" download data-magnetic>Download resume <span class="arr">↓</span></a>
-      </div>
+<section class="hero3d" data-shape="surface" data-scale=".66" data-theme-section="dark" aria-label="Intro">
+  <div class="wrap layer">
+    <p class="eyebrow" data-reveal="fade">AI engineer · Amberflux EdgeAI</p>
+    <h1 class="display" data-split>I build LLM systems and test them until they <em class="o">hold up.</em></h1>
+    <p class="lede" data-reveal style="--d:.3s">I'm Kartik, a <b>Python AI and backend developer</b> at Amberflux EdgeAI. I fine-tune small models, build RAG apps, write the evals that show where they break, and ship them on serverless infra like AWS Lambda and Modal.</p>
+    <div class="ctas" data-reveal style="--d:.45s">
+      <a class="btn solid" href="mailto:kartiknagani17@gmail.com" data-magnetic>Email me <span class="arr">→</span></a>
+      <a class="btn" href="/ai/Kartik_Nagani_AI_Engineer_Resume.pdf" download data-magnetic>Download resume <span class="arr">↓</span></a>
+    </div>
+    <div class="hero-bar" data-reveal="fade" style="--d:.7s">
+      <span><i></i>That's a loss surface. The gold line is gradient descent finding the lowest point.</span>
+      <span>Scroll. It rebuilds into each project.</span>
     </div>
   </div>
-  <p class="caption" data-reveal="fade" style="--d:1s"><i></i>That's a loss surface. The dot is gradient descent rolling down to the lowest point it can find. Move your mouse to tilt it.</p>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track"><span>Fine-tuning</span><span>RAG</span><span>Evals</span><span>vLLM</span><span>QLoRA</span><span>FastAPI</span><span>AWS</span><span>Agents</span></div>
+<div class="marquee layer" aria-hidden="true">
+  <div class="marquee-track"><span>Fine-tuning</span><span>RAG</span><span>Evals</span><span>vLLM</span><span>QLoRA</span><span>FastAPI</span><span>Modal</span><span>Agents</span></div>
 </div>
 
-<section class="sec" id="projects" data-theme-section="light">
-  <div class="wrap">
+<section class="sec-intro" id="measured" data-theme-section="dark">
+  <div class="wrap layer">
     <p class="eyebrow" data-reveal="fade">Case studies</p>
     <h2 class="display" data-split>Things I <em class="o">measured.</em></h2>
-    <p class="intro" data-reveal>Two projects where I wanted a real answer, so I measured everything.</p>
+    <p data-reveal>Two projects where I wanted a real answer, so I measured everything.</p>
+  </div>
+</section>
 
-    <article class="case">
-      <div>
-        <span class="n" data-reveal="fade">01 · Fine-tuning</span>
-        <h3 data-split>Invoice extraction with a small fine-tuned model</h3>
-        <p data-reveal>Can a 3B open-source model read invoices almost as well as GPT-4o mini, for less money? I fine-tuned one with QLoRA on 800 examples I generated, cleaned and labelled myself. Then I tested both models on 100 invoices neither had seen.</p>
-        <ul class="facts" data-reveal>
-          <li><b><span data-count="650">0</span> ms</b><span>median response time</span></li>
-          <li><b><span data-count="2">0</span>x cheaper</b><span>per 1,000 invoices than the API</span></li>
-        </ul>
-        <p data-reveal>It runs on vLLM on Modal's serverless GPUs, which scale to zero when nobody's using it. The weights are public on Hugging Face.</p>
-        <p class="stackline" data-reveal>Python, Unsloth, Hugging Face TRL, QLoRA, Pydantic, vLLM, Modal</p>
-      </div>
+<section class="scene-sec" id="invoice" data-shape="invoice" data-scale=".82" data-theme-section="light">
+  <span class="big-num" data-speed=".18" aria-hidden="true">01</span>
+  <div class="wrap layer">
+    <div class="col">
+      <p class="eyebrow" data-reveal="fade">01 · Fine-tuning</p>
+      <h2 class="display ttl" data-split>Invoice extraction with a small <em class="o">fine-tuned model</em></h2>
+      <p class="body" data-reveal>Can a 3B open-source model read invoices almost as well as GPT-4o mini, for less money? I fine-tuned one with QLoRA on 800 examples I generated, cleaned and labelled myself. Then I tested both models on 100 invoices neither had seen.</p>
+      <ul class="facts" data-reveal>
+        <li><b><span data-count="650">0</span> ms</b><span>median response time</span></li>
+        <li><b><span data-count="2">0</span>x cheaper</b><span>per 1,000 invoices than the API</span></li>
+      </ul>
       <figure class="chart" data-reveal data-tilt="6">
         <h4>Field-level accuracy</h4>
         <small>100 held-out invoices</small>
@@ -89,20 +89,23 @@
         <figcaption class="note">Four points behind a frontier model, at half the cost, on a model I can run myself.</figcaption>
         <i class="glare"></i>
       </figure>
-    </article>
+      <p class="body" data-reveal>It runs on vLLM on Modal's serverless GPUs, which scale to zero when nobody's using it. The weights are public on Hugging Face.</p>
+      <p class="stackline" data-reveal>Python, Unsloth, Hugging Face TRL, QLoRA, Pydantic, vLLM, Modal</p>
+    </div>
+  </div>
+</section>
 
-    <article class="case">
-      <div>
-        <span class="n" data-reveal="fade">02 · Evals</span>
-        <h3 data-split>A test harness that catches RAG apps making things up</h3>
-        <p data-reveal>RAG apps invent answers, and you usually find out from a user. I built a document Q&amp;A app and a harness that scores it on 100 questions with known answers. Did it find the right passage? Did it stick to it? Did it cite it properly?</p>
-        <ul class="facts" data-reveal>
-          <li><b><span data-count="12">0</span></b><span>experiments on chunking, hybrid search and reranking</span></li>
-          <li><b><span data-count="20">0</span>% fewer</b><span>made-up answers</span></li>
-        </ul>
-        <p data-reveal>It runs on AWS Lambda and deploys through GitHub Actions. Any pull request that makes the scores drop gets blocked, and a CloudWatch dashboard tracks latency and cost per query.</p>
-        <p class="stackline" data-reveal>Python, FastAPI, Ragas, promptfoo, Qdrant, Docker, GitHub Actions, AWS Lambda</p>
-      </div>
+<section class="scene-sec" id="rag" data-shape="docs" data-scale=".86" data-theme-section="sun">
+  <span class="big-num" data-speed=".18" aria-hidden="true">02</span>
+  <div class="wrap layer">
+    <div class="col">
+      <p class="eyebrow" data-reveal="fade">02 · Evals</p>
+      <h2 class="display ttl" data-split>A harness that catches RAG apps <em class="o">making things up</em></h2>
+      <p class="body" data-reveal>RAG apps invent answers, and you usually find out from a user. I built a document Q&amp;A app and a harness that scores it on 100 questions with known answers. Did it find the right passage? Did it stick to it? Did it cite it properly?</p>
+      <ul class="facts" data-reveal>
+        <li><b><span data-count="12">0</span></b><span>experiments on chunking, hybrid search and reranking</span></li>
+        <li><b><span data-count="20">0</span>% fewer</b><span>made-up answers</span></li>
+      </ul>
       <figure class="chart" data-reveal data-tilt="6">
         <h4>Answer faithfulness</h4>
         <small>How often the answer sticks to the source</small>
@@ -113,102 +116,114 @@
         <figcaption class="note">Same model, same documents. The gain came from better retrieval.</figcaption>
         <i class="glare"></i>
       </figure>
-    </article>
+      <p class="body" data-reveal>It runs on AWS Lambda and deploys through GitHub Actions. Any pull request that makes the scores drop gets blocked, and a CloudWatch dashboard tracks latency and cost per query.</p>
+      <p class="stackline" data-reveal>Python, FastAPI, Ragas, promptfoo, Qdrant, Docker, GitHub Actions, AWS Lambda</p>
+    </div>
   </div>
 </section>
 
-<section class="sec" id="built" data-theme-section="dark">
-  <div class="wrap">
-    <div class="sec-head">
+<section id="built" data-shape="ring" data-theme-section="dark" data-hscroll>
+  <div class="h-pin layer">
+    <div class="wrap h-head">
       <div>
         <p class="eyebrow" data-reveal="fade">Products I've shipped</p>
         <h2 class="display" data-split>Built end <em class="o">to end.</em></h2>
       </div>
-      <a class="btn" href="/#work" data-magnetic data-reveal>See them in 3D <span class="arr">→</span></a>
+      <div class="h-bar" aria-hidden="true"><i></i></div>
     </div>
-    <div class="built">
-      <a class="bcard tappy" href="/#tappy" data-tilt="8" data-cursor="Open" data-reveal>
+    <div class="h-track">
+      <a class="bcard tappy" href="/#tappy" data-tilt="8" data-cursor="Open">
         <span class="art"><svg viewBox="0 0 100 160" fill="none" stroke="#12110F" stroke-width="4"><rect x="8" y="4" width="84" height="152" rx="18"/><path d="M30 60v40M38 60v40M46 60v40M56 60v40M66 60v40M72 60v40"/></svg></span>
         <span class="arrow">→</span><span class="num">01 · iOS app</span>
         <h3>Tappy</h3><p>Scan a barcode, see if the food fits your allergies and diet. Expo, React Native, 7M+ products.</p>
       </a>
-      <a class="bcard sabri" href="/#sabri" data-tilt="8" data-cursor="Open" data-reveal style="--d:.1s">
+      <a class="bcard sabri" href="/#sabri" data-tilt="8" data-cursor="Open">
         <span class="art"><svg viewBox="0 0 160 100" fill="none" stroke="#12110F" stroke-width="4"><rect x="4" y="14" width="96" height="58"/><path d="M100 34h32l20 20v18h-52z"/><circle cx="34" cy="80" r="11"/><circle cx="126" cy="80" r="11"/></svg></span>
         <span class="arrow">→</span><span class="num">02 · Ops software</span>
         <h3>Sabri Logistics</h3><p>Website and staff app for a transport company: bookings, GC receipts, WhatsApp delivery.</p>
       </a>
-      <a class="bcard localio" href="/#localio" data-tilt="8" data-cursor="Open" data-reveal style="--d:.2s">
+      <a class="bcard localio" href="/#localio" data-tilt="8" data-cursor="Open">
         <span class="art"><svg viewBox="0 0 160 110" fill="none" stroke="#12110F" stroke-width="4"><rect x="4" y="4" width="152" height="102" rx="8"/><path d="M4 24h152M20 44h60v30H20zM96 44h44v46H96z"/></svg></span>
         <span class="arrow">→</span><span class="num">03 · AI builder</span>
         <h3>Localio</h3><p>Gemini writes and publishes a local business's website in 60 seconds. Next.js, Supabase.</p>
+      </a>
+      <a class="h-card" href="/#work" data-cursor="Home" style="text-decoration:none">
+        <span class="eyebrow">Want the full show?</span>
+        <div><h3>See them rebuilt <em class="o">in 3D.</em></h3><p>The home page builds each product out of cubes as you scroll.</p></div>
       </a>
     </div>
   </div>
 </section>
 
-<section class="sec" id="work" data-theme-section="light">
-  <div class="wrap">
-    <p class="eyebrow" data-reveal="fade">Experience</p>
-    <h2 class="display" data-split>Where I've <em class="o">worked.</em></h2>
-    <ol class="jobs" reversed>
-      <li class="job" data-reveal>
-        <div class="when"><span class="now">Now</span><br>Since Aug 2026</div>
-        <div>
-          <h3>Amberflux EdgeAI <span>Python AI &amp; backend developer</span></h3>
-          <p>I'm building a registry of AI agents. It finds agents, runs them, tests them and rates them, so people can pick the ones that actually work.</p>
-          <ul>
-            <li>Built Amberrig. It runs agents in a sandbox against fixed test cases, and an LLM judge scores every answer.</li>
-            <li>Built an HTTP evaluator that puts live, deployed agents through the same tests using their own endpoints.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="job" data-reveal>
-        <div class="when">Jun 2025 – Dec 2025</div>
-        <div>
-          <h3>Truestate <span>PropTech intern</span></h3>
-          <p>Secondary property sales at a fast-moving startup. I handled inbound leads, worked with clients, did market research and kept the sales pipeline up to date.</p>
-        </div>
-      </li>
-      <li class="job" data-reveal>
-        <div class="when">Jan 2025 – Jun 2025</div>
-        <div>
-          <h3>Pixel Elevate <span>Founder</span></h3>
-          <p>My own company, selling software to local businesses. I built it, sold it, set it up and supported it.</p>
-          <ul>
-            <li>A Google review tool that asks customers for reviews by SMS and voicemail, with no manual work.</li>
-            <li>A missed-call text-back system that replies to every missed call the moment it happens.</li>
-            <li>Websites with local SEO that ranked at the top of Google Maps.</li>
-          </ul>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec" id="stack" data-theme-section="dark">
-  <div class="wrap">
-    <p class="eyebrow" data-reveal="fade">Toolbox</p>
-    <h2 class="display" data-split>What I work <em class="o">with.</em></h2>
-    <p class="intro" data-reveal>The tools I reach for most. I pick up new ones fast when the job needs it.</p>
-    <div class="groups">
-      <div data-reveal><h3>Models and LLMs</h3><p>Hugging Face Transformers and TRL, Unsloth, QLoRA, vLLM, LangChain, OpenAI, Gemini and Groq APIs, prompt engineering</p></div>
-      <div data-reveal style="--d:.08s"><h3>Evals and RAG</h3><p>Ragas, promptfoo, LLM-as-judge, golden datasets, Qdrant, ChromaDB, hybrid search, reranking</p></div>
-      <div data-reveal style="--d:.16s"><h3>Backend</h3><p>Python, FastAPI, Django, Pydantic, REST APIs, Pandas, NumPy, scikit-learn</p></div>
-      <div data-reveal><h3>Cloud and deployment</h3><p>AWS (Lambda, IAM, CloudWatch), Modal serverless GPUs, Hugging Face Hub, Docker, GitHub Actions, Vercel</p></div>
-      <div data-reveal style="--d:.08s"><h3>Apps and data</h3><p>Expo and React Native, Next.js, TypeScript, MongoDB, Supabase and PostgreSQL, Cloudflare Workers</p></div>
-      <div data-reveal style="--d:.16s"><h3>Automation</h3><p>n8n, webhooks, event-driven SMS and voice workflows, WhatsApp Cloud API, Clay, Apollo</p></div>
+<section class="scene-sec" id="work" data-shape="helix" data-scale=".8" data-theme-section="cream">
+  <span class="big-num" data-speed=".18" aria-hidden="true">03</span>
+  <div class="wrap layer">
+    <div class="col">
+      <p class="eyebrow" data-reveal="fade">Experience</p>
+      <h2 class="display ttl" data-split>Where I've <em class="o">worked.</em></h2>
+      <ol class="jobs" reversed>
+        <li class="job" data-reveal>
+          <div class="when"><span class="now">Now</span> · since Aug 2026</div>
+          <div>
+            <h3>Amberflux EdgeAI <span>Python AI &amp; backend developer</span></h3>
+            <p>I'm building a registry of AI agents. It finds agents, runs them, tests them and rates them, so people can pick the ones that actually work.</p>
+            <ul>
+              <li>Built Amberrig. It runs agents in a sandbox against fixed test cases, and an LLM judge scores every answer.</li>
+              <li>Built an HTTP evaluator that puts live, deployed agents through the same tests using their own endpoints.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job" data-reveal>
+          <div class="when">Jun 2025 – Dec 2025</div>
+          <div>
+            <h3>Truestate <span>PropTech intern</span></h3>
+            <p>Secondary property sales at a fast-moving startup. I handled inbound leads, worked with clients, did market research and kept the sales pipeline up to date.</p>
+          </div>
+        </li>
+        <li class="job" data-reveal>
+          <div class="when">Jan 2025 – Jun 2025</div>
+          <div>
+            <h3>Pixel Elevate <span>Founder</span></h3>
+            <p>My own company, selling software to local businesses. I built it, sold it, set it up and supported it.</p>
+            <ul>
+              <li>A Google review tool that asks customers for reviews by SMS and voicemail, with no manual work.</li>
+              <li>A missed-call text-back system that replies to every missed call the moment it happens.</li>
+              <li>Websites with local SEO that ranked at the top of Google Maps.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
 
-<section class="icontact" id="contact" data-theme-section="dark">
-  <div class="wrap">
-    <p class="eyebrow" data-reveal="fade">Contact</p>
-    <h2 class="display" data-split>Have a role where <em class="o">this fits?</em></h2>
-    <p class="intro" data-reveal style="margin-top:24px;color:var(--mute);max-width:34em">I'm finishing my B.Tech in 2026 and looking for AI engineering work. The fastest way to reach me is email.</p>
-    <div class="row">
-      <a class="mailbig" href="mailto:kartiknagani17@gmail.com" data-reveal>kartiknagani17@gmail.com <span class="arr">↗</span></a>
-      <ul class="links" data-reveal>
+<section class="scene-sec" id="stack" data-shape="lattice" data-scale=".9" data-theme-section="olive">
+  <span class="big-num" data-speed=".18" aria-hidden="true">04</span>
+  <div class="wrap layer">
+    <div class="col">
+      <p class="eyebrow" data-reveal="fade">Toolbox</p>
+      <h2 class="display ttl" data-split>What I work <em class="o">with.</em></h2>
+      <p class="body" data-reveal>The tools I reach for most. I pick up new ones fast when the job needs it.</p>
+      <div class="groups">
+        <div data-reveal><h3>Models</h3><p>Hugging Face Transformers and TRL, Unsloth, QLoRA, vLLM, LangChain, OpenAI, Gemini and Groq APIs</p></div>
+        <div data-reveal style="--d:.08s"><h3>Evals and RAG</h3><p>Ragas, promptfoo, LLM-as-judge, golden datasets, Qdrant, ChromaDB, hybrid search, reranking</p></div>
+        <div data-reveal><h3>Backend</h3><p>Python, FastAPI, Django, Pydantic, REST APIs, Pandas, NumPy, scikit-learn</p></div>
+        <div data-reveal style="--d:.08s"><h3>Cloud</h3><p>AWS (Lambda, IAM, CloudWatch), Modal serverless GPUs, Hugging Face Hub, Docker, GitHub Actions, Vercel</p></div>
+        <div data-reveal><h3>Apps and data</h3><p>Expo and React Native, Next.js, TypeScript, MongoDB, Supabase and PostgreSQL, Cloudflare Workers</p></div>
+        <div data-reveal style="--d:.08s"><h3>Automation</h3><p>n8n, webhooks, SMS and voice workflows, WhatsApp Cloud API, Clay, Apollo</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene-sec" id="contact" data-shape="text:AI" data-scale=".66" data-theme-section="dark">
+  <div class="wrap layer">
+    <div class="col">
+      <p class="eyebrow" data-reveal="fade">Contact</p>
+      <h2 class="display ttl" data-split style="font-size:clamp(3.4rem,7.4vw,7.4rem)">Have a role where <em class="o">this fits?</em></h2>
+      <p class="body" data-reveal style="color:var(--mute)">I'm finishing my B.Tech in 2026 and looking for AI engineering work. The fastest way to reach me is email.</p>
+      <a class="mailbig" href="mailto:kartiknagani17@gmail.com" data-reveal style="margin-top:36px">kartiknagani17@gmail.com <span class="arr">↗</span></a>
+      <ul class="links" data-reveal style="margin-top:40px">
         <li><a href="https://www.linkedin.com/in/kartik-nagani-a908b21b9/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
         <li><a href="/ai/Kartik_Nagani_AI_Engineer_Resume.pdf" download>Resume (PDF) ↓</a></li>
         <li><a href="/">Back to home ←</a></li>
@@ -218,73 +233,9 @@
 </section>
 </main>
 
-<footer class="foot"><div class="wrap"><span>© 2026 Kartik Nagani</span><span>Based in India. Open to remote.</span><a href="/gtm">See the GTM side →</a></div></footer>
+<footer class="foot layer"><div class="wrap"><span>© 2026 Kartik Nagani</span><span>Based in India. Open to remote.</span><a href="/gtm">See the GTM side →</a></div></footer>
 
-<script type="module" src="/assets/motion.js?v=1"></script>
-<script type="module">
-import * as THREE from '/assets/three.module.min.js';
-const canvas=document.getElementById('surface');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let renderer;
-try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){canvas.remove();}
-if(renderer){
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(38,1,.1,100);
-const wells=[[1.4,-0.6,1.25,1.2],[-1.6,1.1,.75,.9],[-0.4,-2.0,.6,.7],[2.2,1.9,.5,.8]];
-function f(x,z){let h=.055*(x*x+z*z);for(const [a,b,d,s] of wells) h-=d*Math.exp(-((x-a)**2+(z-b)**2)/(2*s*s));h+=.09*Math.sin(x*1.7)*Math.cos(z*1.4);return h;}
-function grad(x,z){const e=1e-3;return [(f(x+e,z)-f(x-e,z))/(2*e),(f(x,z+e)-f(x,z-e))/(2*e)];}
-const N=64,S=4;
-const lo=new THREE.Color('#E4572E'),mid=new THREE.Color('#8C8578'),hi=new THREE.Color('#EDE6D8');
-const positions=[],colors=[],base=[];
-function push(x,z){const y=f(x,z);positions.push(x,y,z);base.push(y);
-  const t=THREE.MathUtils.clamp((y+1.1)/1.6,0,1);
-  const c=t<.35?lo.clone().lerp(mid,t/.35):mid.clone().lerp(hi,(t-.35)/.65);colors.push(c.r,c.g,c.b);}
-for(let i=0;i<=N;i++){const a=-S+2*S*i/N;for(let j=0;j<N;j++){const b0=-S+2*S*j/N,b1=-S+2*S*(j+1)/N;push(a,b0);push(a,b1);push(b0,a);push(b1,a);}}
-const geo=new THREE.BufferGeometry();const posAttr=new THREE.Float32BufferAttribute(positions,3);
-geo.setAttribute('position',posAttr);geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
-scene.add(new THREE.LineSegments(geo,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.8})));
-const ball=new THREE.Mesh(new THREE.SphereGeometry(.13,32,16),new THREE.MeshBasicMaterial({color:'#E8B23A'}));
-const halo=new THREE.Mesh(new THREE.SphereGeometry(.26,32,16),new THREE.MeshBasicMaterial({color:'#E8B23A',transparent:true,opacity:.2,depthWrite:false}));
-ball.add(halo);scene.add(ball);
-const MAXT=400;const trailPos=new Float32Array(MAXT*3);
-const trailGeo=new THREE.BufferGeometry();trailGeo.setAttribute('position',new THREE.BufferAttribute(trailPos,3));
-scene.add(new THREE.Line(trailGeo,new THREE.LineBasicMaterial({color:'#E8B23A'})));
-let p,v,tn,rest;
-function reset(){const a=Math.random()*Math.PI*2,r=2.6+Math.random()*.9;p=[Math.cos(a)*r,Math.sin(a)*r];v=[0,0];tn=0;rest=0;trailGeo.setDrawRange(0,0);}
-reset();
-let mx=0,my=0;
-function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-new ResizeObserver(size).observe(canvas);size();
-let visible=true;new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(canvas);
-let t0=null;
-const go=()=>{t0=performance.now();};
-if(window.KN&&KN.started)go();else document.addEventListener('kn:ready',go,{once:true});
-function frame(now){
-  requestAnimationFrame(frame);
-  if(!visible||t0===null)return;
-  const t=(now-t0)/1000;
-  const k=reduce?1:Math.min(1,t/2.2),e=1-Math.pow(1-k,4);
-  if(k<1||!frame.done){const arr=posAttr.array;for(let i=0;i<base.length;i++)arr[i*3+1]=base[i]*e;posAttr.needsUpdate=true;if(k>=1)frame.done=true;}
-  if(t>1.4){
-    if(rest>0){rest-=1/60;if(rest<=0)reset();}
-    else{const g=grad(p[0],p[1]);v[0]=.92*v[0]-.018*g[0];v[1]=.92*v[1]-.018*g[1];p[0]+=v[0];p[1]+=v[1];
-      if(tn<MAXT){trailPos.set([p[0],f(p[0],p[1])+.03,p[1]],tn*3);tn++;trailGeo.setDrawRange(0,tn);trailGeo.attributes.position.needsUpdate=true;}
-      if(Math.hypot(v[0],v[1])<4e-4&&tn>40)rest=2.2;if(tn>=MAXT)rest=1.5;}
-  }
-  ball.position.set(p[0],f(p[0],p[1])*e+.1,p[1]);
-  halo.scale.setScalar(1+.3*Math.sin(t*3));
-  const M=window.KN?KN.mouse:{nx:0,ny:0};
-  mx+=(M.nx-mx)*.05;my+=(M.ny-my)*.05;
-  const sy=window.KN?Math.min(1,KN.y/innerHeight):0;
-  const ang=(reduce?0:t*.06)+mx*.6+.6+sy*1.2;
-  const intro=(1-e)*9;
-  camera.position.set(Math.cos(ang)*(11+intro),6.2+my*-1.8+intro*.6-sy*3,Math.sin(ang)*(11+intro));
-  camera.lookAt(0,-.9,0);
-  renderer.render(scene,camera);
-}
-requestAnimationFrame(frame);
-}
-</script>
+<script type="module" src="/assets/motion.js?v=2"></script>
+<script type="module" src="/assets/swarm.js?v=2"></script>
 </body>
 </html>

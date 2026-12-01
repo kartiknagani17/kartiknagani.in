@@ -141,14 +141,18 @@ function main() {
       }
       return out;
     },
-    K(g) {
+    text(g, str = 'K') {
       const out = [];
-      const cv = document.createElement('canvas'), Wc = 260, Hc = 300; cv.width = Wc; cv.height = Hc;
-      const cx = cv.getContext('2d', { willReadFrequently: true });
-      cx.fillStyle = '#000'; cx.font = '800 300px Bricolage, Archivo, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
-      cx.fillText('K', Wc / 2, Hc * .86);
+      const font = '800 300px Bricolage, Archivo, sans-serif';
+      const cv = document.createElement('canvas');
+      let cx = cv.getContext('2d', { willReadFrequently: true }); cx.font = font;
+      const Hc = 300, Wc = Math.max(260, Math.ceil(cx.measureText(str).width * .82) + 30);
+      cv.width = Wc; cv.height = Hc;
+      cx = cv.getContext('2d', { willReadFrequently: true });
+      cx.fillStyle = '#000'; cx.font = font; cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
+      cx.save(); cx.translate(Wc / 2, 0); cx.scale(.82, 1); cx.fillText(str, 0, Hc * .86); cx.restore();
       const data = cx.getImageData(0, 0, Wc, Hc).data;
-      const scale = 4.0 / Hc, step = Math.max(1, Math.round(g / scale));
+      const scale = Math.min(4.0 / Hc, 5.2 / Wc), step = Math.max(1, Math.round(g / scale));
       for (let py = 0; py < Hc; py += step) for (let px = 0; px < Wc; px += step) {
         if (data[(py * Wc + px) * 4 + 3] < 128) continue;
         const x = (px - Wc / 2) * scale, y = (Hc / 2 - py) * scale;
@@ -160,7 +164,134 @@ function main() {
       }
       return out;
     },
+
+    /* ---------- /ai shapes ---------- */
+    surface(g) {                      // a loss landscape, with gradient descent's path burned in
+      const out = [], S = 3.1;
+      const wells = [[1.4, -.6, 1.25, 1.2], [-1.6, 1.1, .75, .9], [-.4, -2.0, .6, .7], [2.2, 1.9, .5, .8]];
+      const f = (x, z) => { let h = .07 * (x * x + z * z); for (const [a, b, d, s] of wells) h -= d * Math.exp(-((x - a) ** 2 + (z - b) ** 2) / (2 * s * s)); return h + .1 * Math.sin(x * 1.7) * Math.cos(z * 1.4); };
+      const path = new Set(); let p = [-2.5, 2.3], v = [0, 0];
+      for (let i = 0; i < 600; i++) {
+        const e = 1e-3, gx = (f(p[0] + e, p[1]) - f(p[0] - e, p[1])) / (2 * e), gz = (f(p[0], p[1] + e) - f(p[0], p[1] - e)) / (2 * e);
+        v = [.9 * v[0] - .03 * gx, .9 * v[1] - .03 * gz]; p = [p[0] + v[0], p[1] + v[1]];
+        path.add(Math.round(p[0] / g) + ',' + Math.round(p[1] / g));
+      }
+      const low = [];
+      for (let x = -S; x <= S + 1e-6; x += g) for (let z = -S; z <= S + 1e-6; z += g) {
+        if (x * x + z * z > S * S) continue;
+        const y = f(x, z) * 1.35, t = Math.min(1, Math.max(0, (y + 1.3) / 2.2));
+        const onPath = path.has(Math.round(x / g) + ',' + Math.round(z / g));
+        const col = onPath ? C.sun : t < .2 ? C.hot : t < .38 ? C.clay : t < .65 ? C.mute : C.bone;
+        (onPath ? low : out).push([x, y + (onPath ? g * .6 : 0), z, col, onPath ? 1.25 : 1]);
+      }
+      return low.concat(out);
+    },
+    invoice(g) {                      // an invoice, with the extracted fields lifting off the page
+      const out = [], W = 3, H = 4;
+      plane(-1.35, -.3, 1.15, 1.42, .75, g, C.sun, out);
+      plane(.25, 1.3, .45, .7, .95, g, C.hot, out);
+      plane(.3, 1.35, -1.72, -1.38, .85, g, C.sun, out);
+      for (let r = 0; r < 7; r++) { const y = .95 - r * .32; plane(-1.25, .2 + (r % 3) * .38, y, y, .08, g, r === 0 ? C.ink : C.mute, out); }
+      plane(-W / 2, W / 2, -H / 2, H / 2, 0, g, (x, y) => {
+        if (y > H / 2 - .5) return x < -W / 2 + .7 ? C.hot : C.ink;
+        if (y < -H / 2 + .75 && x > .15) return C.ink;
+        return C.bone;
+      }, out);
+      plane(-W / 2, W / 2, -H / 2, H / 2, -.1, g, C.deep, out);
+      return out;
+    },
+    docs(g) {                         // a fanned stack of documents; the top one has the cited passage
+      const out = [], W = 2.3, H = 3.1;
+      for (let k = 4; k >= 0; k--) {
+        const a = (k - 2) * .2, ox = (k - 2) * .42, oz = (k - 4) * .32, top = k === 4;
+        const put = (x, y, z, col) => out.push([x * Math.cos(a) + z * Math.sin(a) + ox, y, -x * Math.sin(a) + z * Math.cos(a) + oz, col, 1]);
+        for (let r = 0; r < 8; r++) { const y = 1.15 - r * .3; for (let x = -.9; x <= .2 + (r % 3) * .3 + 1e-6; x += g) put(x, y, .07, top && (r === 3 || r === 4) ? C.hot : C.mute); }
+        if (top) for (let x = .55; x <= 1.0; x += g) for (let y = -1.3; y <= -1.05; y += g) put(x, y, .3, C.sun);
+        for (let x = -W / 2; x <= W / 2 + 1e-6; x += g) for (let y = -H / 2; y <= H / 2 + 1e-6; y += g) put(x, y, 0, top ? C.bone : k % 2 ? C.cream : '#CFC6B4');
+      }
+      return out;
+    },
+    helix(g) {                        // a career as a double helix
+      const out = [], R = 1.25, Hh = 5, turns = 2.1, tr = .17;
+      const at = (s, ph) => { const a = s * turns * Math.PI * 2 + ph; return [Math.cos(a) * R, (s - .5) * Hh, Math.sin(a) * R]; };
+      for (let r = 0; r <= 16; r++) {
+        const s = r / 16, A = at(s, 0), B = at(s, Math.PI), n = Math.round(2 * R / g);
+        for (let i = 1; i < n; i++) { const t = i / n; out.push([A[0] + (B[0] - A[0]) * t, A[1], A[2] + (B[2] - A[2]) * t, r % 4 === 0 ? C.sun : C.mute, .8]); }
+      }
+      const len = Math.hypot(2 * Math.PI * R * turns, Hh), n = Math.round(len / g), k = Math.max(4, Math.round(2 * Math.PI * tr / g));
+      for (const [ph, col] of [[0, C.hot], [Math.PI, C.bone]]) for (let i = 0; i < n; i++) {
+        const s = i / n, P = at(s, ph), Q = at(s + 1e-3, ph);
+        const t = [Q[0] - P[0], Q[1] - P[1], Q[2] - P[2]], tl = Math.hypot(...t); t.forEach((_, j) => t[j] /= tl);
+        let n1 = [t[2], 0, -t[0]]; const nl = Math.hypot(...n1) || 1; n1 = n1.map(x => x / nl);
+        const n2 = [t[1] * n1[2] - t[2] * n1[1], t[2] * n1[0] - t[0] * n1[2], t[0] * n1[1] - t[1] * n1[0]];
+        for (let j = 0; j < k; j++) { const a = j / k * Math.PI * 2, c = Math.cos(a) * tr, sn = Math.sin(a) * tr; out.push([P[0] + n1[0] * c + n2[0] * sn, P[1] + n1[1] * c + n2[1] * sn, P[2] + n1[2] * c + n2[2] * sn, col, 1]); }
+      }
+      return out;
+    },
+    lattice(g) {                      // a toolbox: a puzzle cube of stickers
+      const out = [], L = 2.5, h = L / 2, pal = [C.hot, C.sun, C.bone, C.olive, C.clay, C.cream];
+      shell(-h, h, -h, h, -h, h, g, (x, y, z) => {
+        const ax = Math.abs(x), ay = Math.abs(y), az = Math.abs(z);
+        const face = ax >= ay && ax >= az ? (x > 0 ? 0 : 1) : ay >= az ? (y > 0 ? 2 : 3) : (z > 0 ? 4 : 5);
+        const [u, w] = face < 2 ? [y, z] : face < 4 ? [x, z] : [x, y];
+        const cell = c => Math.min(2, Math.floor((c + h) / (L / 3)));
+        const edge = c => { const m = (c + h) % (L / 3); return m < g * .7 || L / 3 - m < g * .7; };
+        if (edge(u) || edge(w)) return C.deep;
+        return pal[(face * 7 + cell(u) * 3 + cell(w) * 5) % 6];
+      }, out);
+      return out;
+    },
+
+    /* ---------- /gtm shapes ---------- */
+    globe(g) {                        // the world in cubes, with campaigns arcing out from India
+      const out = [], R = 2, land = landData || [];
+      const vec = (lat, lon, r = R) => { const phi = (90 - lat) * Math.PI / 180, th = (lon + 180) * Math.PI / 180; return [-r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th)]; };
+      const home = [21.17, 72.83];
+      const dests = [[40.71, -74], [43.65, -79.38], [51.5, -.12], [41.88, -87.63], [34.05, -118.24], [32.78, -96.8], [49.28, -123.12], [53.48, -2.24], [25.76, -80.19], [47.6, -122.33], [45.5, -73.57], [39.74, -104.99]];
+      const pal = [C.hot, C.sun, C.bone];
+      const perArc = Math.floor(N * .2 / dests.length);
+      dests.forEach((d, i) => {
+        const a = vec(...home), b = vec(...d), dist = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+        for (let k = 0; k < perArc; k++) {
+          const t = k / (perArc - 1), m = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+          const ml = Math.hypot(...m), lift = R + Math.sin(Math.PI * t) * dist * .32;
+          out.push([m[0] / ml * lift, m[1] / ml * lift, m[2] / ml * lift, pal[i % 3], .75]);
+        }
+      });
+      const hv = vec(...home, R * 1.03); for (let k = 0; k < 6; k++) out.push([hv[0], hv[1], hv[2], C.hot, 2.6]);
+      const nLand = Math.floor(N * .52), stride = Math.max(1, Math.floor(land.length / 2 / nLand));
+      for (let i = 0; i < land.length; i += 2 * stride) { const p = vec(land[i], land[i + 1]); out.push([p[0], p[1], p[2], C.bone, 1.15]); }
+      const nOcean = N - out.length;
+      for (let i = 0; i < nOcean; i++) {
+        const y = 1 - 2 * (i + .5) / nOcean, r = Math.sqrt(1 - y * y), th = i * 2.399963;
+        out.push([Math.cos(th) * r * R * .975, y * R * .975, Math.sin(th) * r * R * .975, C.ink, 1.3]);
+      }
+      return out;
+    },
+    envelope(g) {                     // a cold email: an airmail envelope
+      const out = [], W = 3.6, H = 2.3, D = .24, b = .2;
+      plane(-W / 2, W / 2, -H / 2, H / 2, D / 2, g, (x, y) => {
+        const fl = H / 2 - (1 - Math.abs(x) / (W / 2)) * H * .62;
+        if (Math.abs(y - fl) < g * .75) return C.hot;
+        if (x > W / 2 - .75 && y > H / 2 - .8 && x < W / 2 - .25 && y < H / 2 - .25) return C.sun;
+        if (Math.abs(x) > W / 2 - b || Math.abs(y) > H / 2 - b) return [C.hot, C.bone, '#5C7FA3', C.bone][Math.floor((x + y + 10) / .22) % 4];
+        return C.bone;
+      }, out);
+      shell(-W / 2, W / 2, -H / 2, H / 2, -D / 2, D / 2 - g * .9, g, C.ink, out);
+      return out;
+    },
+    funnel(g) {                       // a campaign funnel, dripping booked calls
+      const out = [], top = 1.8, bot = -1.5, bands = [C.bone, C.mute, C.sun, C.clay, C.hot];
+      for (let i = 0; i < 9; i++) out.push([(rnd() - .5) * .2, -1.75 - i * .22, (rnd() - .5) * .2, C.hot, 1.3]);
+      for (let y = top; y >= bot - 1e-6; y -= g) {
+        const t = (top - y) / (top - bot), r = 2.1 + (.35 - 2.1) * Math.pow(t, .8), n = Math.max(6, Math.round(2 * Math.PI * r / g));
+        const col = bands[Math.min(4, Math.floor(t * 5))];
+        for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + y * 3; out.push([Math.cos(a) * r, y, Math.sin(a) * r, col, 1]); }
+      }
+      return out;
+    },
   };
+  let landData = null;
 
   // per-shape pose: base rotation and where it sits on screen
   const poses = {
@@ -171,23 +302,41 @@ function main() {
     ring: { rx: 1.12, ry: 0, spin: .05 },
     split: { rx: .25, ry: .35, spin: 0, center: true },
     K: { rx: .05, ry: -.3, spin: 0 },
+    text: { rx: .05, ry: -.3, spin: 0 },
+    surface: { rx: .55, ry: -.6, spin: .07 },
+    invoice: { rx: .12, ry: -.42, spin: 0 },
+    docs: { rx: .18, ry: -.5, spin: 0 },
+    helix: { rx: .15, ry: 0, spin: .22 },
+    lattice: { rx: .55, ry: .7, spin: .14 },
+    globe: { rx: .35, ry: -1.9, spin: .09 },
+    envelope: { rx: .14, ry: -.45, spin: 0 },
+    funnel: { rx: .3, ry: 0, spin: .18 },
   };
+  const poseOf = n => poses[n] || poses[n.split(':')[0]] || poses.text;
+
+  // each section can set data-layout (right | center | split) and data-scale
+  const kinds = {};
+  document.querySelectorAll('[data-shape]').forEach(s => {
+    const n = s.dataset.shape;
+    if (!kinds[n]) kinds[n] = { kind: s.dataset.layout || (n === 'ring' ? 'center' : n === 'split' ? 'split' : 'right'), scale: parseFloat(s.dataset.scale || '1') };
+  });
 
   const layoutInfo = { splitGap: 3 };
   function layoutFor(name) {
     const visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const visW = visH * camera.aspect;
     const mob = innerWidth < 900;
+    const k = kinds[name] || { kind: 'right', scale: 1 };
     if (mob) {
       const s = Math.min(.62, visW / 5.6);
-      if (name === 'ring') return { x: 0, y: .4, s: s * 1.05 };
-      if (name === 'split') return { x: 0, y: visH * .2, s: s * .8 };
-      return { x: 0, y: visH * .22, s };
+      if (k.kind === 'center') return { x: 0, y: .4, s: s * 1.05 * k.scale };
+      if (k.kind === 'split') return { x: 0, y: visH * .2, s: s * .8 };
+      return { x: 0, y: visH * .22, s: s * k.scale };
     }
-    if (name === 'ring') return { x: 0, y: -.2, s: 1.2 };
-    if (name === 'split') return { x: 0, y: visH * .18, s: .62 };
+    if (k.kind === 'center') return { x: 0, y: -.2, s: 1.2 * k.scale };
+    if (k.kind === 'split') return { x: 0, y: visH * .18, s: .62 };
     if (name === 'sphere') return { x: visW * .25, y: -.1, s: Math.min(.95, visW / 13.5) };
-    return { x: visW * .21, y: 0, s: name === 'truck' ? 1.05 : 1 };
+    return { x: visW * .21, y: 0, s: (name === 'truck' ? 1.05 : 1) * k.scale * Math.min(1, visW / 12) };
   }
 
   /* ---------- build every shape into fixed-size arrays ---------- */
@@ -198,7 +347,7 @@ function main() {
     // start fine and coarsen until the shape uses almost every cube, so little is left as dust
     let g = .07, pts;
     for (let tries = 0; tries < 12; tries++) {
-      pts = builders[name](g);
+      pts = name === 'K' ? builders.text(g, 'K') : name.startsWith('text:') ? builders.text(g, name.slice(5)) : builders[name](g);
       if (pts.length <= N * 1.01) break;
       g *= Math.max(1.015, Math.sqrt(pts.length / N) * 1.01);
     }
@@ -215,7 +364,7 @@ function main() {
       c.set(p[3]); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
       scl[i] = p[4] * (g / .11) ** .9;
     }
-    shapes[name] = { pos, col, scl, layout: layoutFor(name), pose: poses[name] };
+    shapes[name] = { pos, col, scl, layout: layoutFor(name), pose: poseOf(name) };
   }
 
   /* ---------- per-instance randomness ---------- */
@@ -348,6 +497,7 @@ function main() {
 
   const boot = async () => {
     try { await document.fonts.load('800 300px Bricolage'); } catch (_) {}
+    if (names.includes('globe')) landData = await fetch('/gtm/land.json').then(r => r.json()).catch(() => []);
     size();
     for (const n of names) if (!shapes[n]) build(n);
     addEventListener('resize', size);

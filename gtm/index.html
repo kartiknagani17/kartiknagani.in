@@ -11,32 +11,27 @@
 <meta name="theme-color" content="#12110F">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%23E4572E'/><path d='M8 11h16v11H8z' fill='none' stroke='%2312110F' stroke-width='2.4'/><path d='M8 11l8 7 8-7' fill='none' stroke='%2312110F' stroke-width='2.4'/></svg>">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=1">
-<link rel="stylesheet" href="/assets/inner.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/inner.css?v=2">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},6000)</script>
 <style>
-.ihero .wrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:20px;pointer-events:auto}
-.globe-box{position:relative;aspect-ratio:1;width:min(46vw,640px);justify-self:end;margin-right:-3vw}
-#globe{width:100%;height:100%;cursor:grab;touch-action:pan-y}
-#globe:active{cursor:grabbing}
-.globe-box .caption{position:absolute;left:6%;right:auto;bottom:-10px}
+.ttl{font-size:clamp(2.8rem,5.4vw,5.2rem);margin-top:18px}
+.col p.body{margin-top:20px;font-size:1.06rem}
 .channels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;max-width:560px}
-.channel{padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.channel{padding:18px 20px;border-radius:18px;background:color-mix(in srgb,var(--card) 85%,transparent);border:1px solid var(--line);position:relative;overflow:hidden;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .channel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hot)}
 .channel.paid::before{background:var(--sun)}
 .channel b{font-family:"Bricolage";font-weight:800;font-stretch:88%;font-size:1.25rem;letter-spacing:-.015em}
 .channel p{font-size:14.5px;color:var(--mute);margin-top:4px;line-height:1.4}
-.airmail{height:12px;background:repeating-linear-gradient(-45deg,var(--hot) 0 18px,transparent 18px 30px,var(--sun) 30px 48px,transparent 48px 60px);opacity:.9}
-@media (max-width:900px){
-  .ihero .wrap{grid-template-columns:1fr}
-  .globe-box{width:min(100%,500px);justify-self:center;margin:24px 0 20px}
-  .channels{grid-template-columns:1fr}
-}
+.airmail{position:relative;z-index:2;height:12px;background:repeating-linear-gradient(-45deg,var(--hot) 0 18px,transparent 18px 30px,var(--sun) 30px 48px,transparent 48px 60px);opacity:.9}
+#process .h-track{list-style:none;counter-reset:s}
+@media (max-width:560px){.channels{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-theme="dark">
 <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="progress" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
 
 <header class="nav">
   <div class="wrap">
@@ -53,144 +48,159 @@
 </header>
 
 <main>
-<section class="ihero" data-theme-section="dark" aria-label="Intro">
-  <div class="wrap">
-    <div class="copy">
-      <p class="eyebrow" data-reveal="fade">GTM engineer · Rushin Heavn Media</p>
-      <h1 class="display" data-split>I get the right people to reply, click and <em class="o">book.</em></h1>
-      <p class="lede" data-reveal style="--d:.3s">I'm Kartik. I do GTM and digital marketing. Right now I run <b>cold email outbound</b> for US clients at Rushin Heavn Media. Before that I ran my own agency, running <b>Meta ads</b> for chiropractors and selling websites to local businesses.</p>
-      <div class="channels" data-reveal style="--d:.4s">
-        <div class="channel"><b>Outbound</b><p>Cold email, lead lists, Instantly, Clay, Apollo</p></div>
-        <div class="channel paid"><b>Digital marketing</b><p>Meta ads on Facebook and Instagram, lead-gen campaigns, local SEO</p></div>
-      </div>
-      <div class="ctas" data-reveal style="--d:.5s">
-        <a class="btn solid" href="mailto:kartiknagani17@gmail.com" data-magnetic>Email me <span class="arr">→</span></a>
-        <a class="btn" href="/gtm/Kartik_Nagani_GTM_Resume.pdf" download data-magnetic>Download resume <span class="arr">↓</span></a>
-      </div>
+<section class="hero3d" data-shape="globe" data-scale=".8" data-theme-section="dark" aria-label="Intro">
+  <div class="wrap layer">
+    <p class="eyebrow" data-reveal="fade">GTM engineer · Rushin Heavn Media</p>
+    <h1 class="display" data-split>I get the right people to reply, click and <em class="o">book.</em></h1>
+    <p class="lede" data-reveal style="--d:.3s">I'm Kartik. I do GTM and digital marketing. Right now I run <b>cold email outbound</b> for US clients at Rushin Heavn Media. Before that I ran my own agency, running <b>Meta ads</b> for chiropractors and selling websites to local businesses.</p>
+    <div class="channels" data-reveal style="--d:.4s">
+      <div class="channel"><b>Outbound</b><p>Cold email, lead lists, Instantly, Clay, Apollo</p></div>
+      <div class="channel paid"><b>Digital marketing</b><p>Meta ads on Facebook and Instagram, lead-gen campaigns, local SEO</p></div>
     </div>
-    <div class="globe-box" data-cursor="Drag">
-      <canvas id="globe" aria-hidden="true"></canvas>
-      <p class="caption" data-reveal="fade" style="--d:1s"><i></i>Each arc is a campaign going out from India to people in the US, Canada and the UK. Drag the globe to spin it.</p>
+    <div class="ctas" data-reveal style="--d:.5s">
+      <a class="btn solid" href="mailto:kartiknagani17@gmail.com" data-magnetic>Email me <span class="arr">→</span></a>
+      <a class="btn" href="/gtm/Kartik_Nagani_GTM_Resume.pdf" download data-magnetic>Download resume <span class="arr">↓</span></a>
+    </div>
+    <div class="hero-bar" data-reveal="fade" style="--d:.7s">
+      <span><i></i>Each arc is a campaign going out from India to the US, Canada and the UK.</span>
+      <span>Scroll. The world rebuilds itself.</span>
     </div>
   </div>
 </section>
 
 <div class="airmail" aria-hidden="true"></div>
+<div class="marquee layer" aria-hidden="true">
+  <div class="marquee-track"><span>Cold email</span><span>Meta ads</span><span>Lead lists</span><span>Clay</span><span>Apollo</span><span>Instantly</span><span>Local SEO</span><span>Copywriting</span></div>
+</div>
 
-<section class="sec" id="what" data-theme-section="light">
-  <div class="wrap">
-    <p class="eyebrow" data-reveal="fade">What I do</p>
-    <h2 class="display" data-split>Get a stranger to <em class="o">stop and read.</em></h2>
-    <p class="intro" data-reveal>Whether it's an email or an ad, the job is the same: get the right stranger to stop, read and take the next step.</p>
-    <div class="groups">
-      <div data-reveal><h3>Cold email</h3><p>Lists, copy, sequences and sending, all run in Instantly. I write the emails myself and keep changing them based on who actually replies.</p></div>
-      <div data-reveal style="--d:.08s"><h3>Meta ads</h3><p>Facebook and Instagram lead ads for chiropractors. Who sees the ad, what the ad says and shows, and following up until the lead books a visit.</p></div>
-      <div data-reveal style="--d:.16s"><h3>Lead lists</h3><p>I scrape Google Maps for local businesses, then clean and enrich the list with Clay and Apollo, so we only reach people worth reaching.</p></div>
-      <div data-reveal><h3>Local SEO</h3><p>I built websites for local businesses and got them ranking at the top of Google Maps in their area, which brought in steady calls without paying for ads.</p></div>
-      <div data-reveal style="--d:.08s"><h3>Copywriting</h3><p>Two years of writing words that need a response: cold emails, follow-ups, ads and website copy. Short, plain and about the reader.</p></div>
-      <div data-reveal style="--d:.16s"><h3>Websites that sell</h3><p>I build the landing pages too, like Tappy's and Sabri Logistics', so the click lands somewhere that converts.</p></div>
+<section class="scene-sec" id="what" data-shape="envelope" data-scale=".9" data-theme-section="light">
+  <span class="big-num" data-speed=".18" aria-hidden="true">01</span>
+  <div class="wrap layer">
+    <div class="col">
+      <p class="eyebrow" data-reveal="fade">What I do</p>
+      <h2 class="display ttl" data-split>Get a stranger to <em class="o">stop and read.</em></h2>
+      <p class="body" data-reveal>Whether it's an email or an ad, the job is the same: get the right stranger to stop, read and take the next step.</p>
+      <div class="groups">
+        <div data-reveal><h3>Cold email</h3><p>Lists, copy, sequences and sending, all run in Instantly. I write the emails myself and keep changing them based on who actually replies.</p></div>
+        <div data-reveal style="--d:.08s"><h3>Meta ads</h3><p>Facebook and Instagram lead ads for chiropractors. Who sees the ad, what it says and shows, and following up until the lead books a visit.</p></div>
+        <div data-reveal><h3>Lead lists</h3><p>I scrape Google Maps for local businesses, then clean and enrich the list with Clay and Apollo, so we only reach people worth reaching.</p></div>
+        <div data-reveal style="--d:.08s"><h3>Local SEO</h3><p>I built websites for local businesses and got them ranking at the top of Google Maps in their area, which brought in steady calls without ads.</p></div>
+        <div data-reveal><h3>Copywriting</h3><p>Two years of writing words that need a response: cold emails, follow-ups, ads and website copy. Short, plain and about the reader.</p></div>
+        <div data-reveal style="--d:.08s"><h3>Sites that sell</h3><p>I build the landing pages too, like Tappy's and Sabri Logistics', so the click lands somewhere that converts.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="process" data-theme-section="dark">
-  <div class="wrap">
-    <p class="eyebrow" data-reveal="fade">How a campaign runs</p>
-    <h2 class="display" data-split>Five steps, done <em class="o">properly.</em></h2>
-    <p class="intro" data-reveal>Cold email or Meta ads, the steps are the same. The work is in doing each one properly.</p>
-    <ol class="steps">
-      <li data-reveal><h3>Pick the audience</h3><p>Who are we going after, where are they, and why would they care?</p></li>
-      <li data-reveal style="--d:.08s"><h3>Find them</h3><p>A clean lead list from Google Maps and Apollo, or the right audience in Meta.</p></li>
-      <li data-reveal style="--d:.16s"><h3>Write the message</h3><p>Cold email copy, or ad copy and creative. Short, plain and about them.</p></li>
-      <li data-reveal style="--d:.24s"><h3>Launch and test</h3><p>Sequences in Instantly, ads in Meta. Keep what works, cut what doesn't.</p></li>
-      <li data-reveal style="--d:.32s"><h3>Turn interest into calls</h3><p>Answer replies and follow up leads fast until they book.</p></li>
+<section id="process" data-shape="funnel" data-layout="center" data-scale=".82" data-theme-section="dark" data-hscroll>
+  <div class="h-pin layer">
+    <div class="wrap h-head">
+      <div>
+        <p class="eyebrow" data-reveal="fade">How a campaign runs</p>
+        <h2 class="display" data-split>Five steps, done <em class="o">properly.</em></h2>
+      </div>
+      <div class="h-bar" aria-hidden="true"><i></i></div>
+    </div>
+    <ol class="h-track steps">
+      <li><h3>Pick the audience</h3><p>Who are we going after, where are they, and why would they care?</p></li>
+      <li><h3>Find them</h3><p>A clean lead list from Google Maps and Apollo, or the right audience in Meta.</p></li>
+      <li><h3>Write the message</h3><p>Cold email copy, or ad copy and creative. Short, plain and about them.</p></li>
+      <li><h3>Launch and test</h3><p>Sequences in Instantly, ads in Meta. Keep what works, cut what doesn't.</p></li>
+      <li><h3>Turn interest into calls</h3><p>Answer replies and follow up leads fast until they book.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="sec" id="experience" data-theme-section="light">
-  <div class="wrap">
-    <p class="eyebrow" data-reveal="fade">Experience</p>
-    <h2 class="display" data-split>Where I've <em class="o">done it.</em></h2>
-    <ol class="jobs" reversed>
-      <li class="job" data-reveal>
-        <div class="when"><span class="now">Now</span><br>Since May 2026</div>
-        <div>
-          <h3>Rushin Heavn Media<span>GTM engineer</span></h3>
-          <p>A cold email agency. I run outbound campaigns for B2B clients going after US prospects, from building the list to handling replies.</p>
-          <ul>
-            <li>Took a client's hotel campaign into Canada and the UK by scraping Google Maps for new leads.</li>
-            <li>Run several client campaigns at once, including white-label campaigns for other agencies.</li>
-            <li>Use Clay, Apollo and Claude to research leads and personalise emails at scale.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="job" data-reveal>
-        <div class="when">Jun 2025 – Dec 2025</div>
-        <div>
-          <h3>Truestate<span>PropTech intern</span></h3>
-          <p>Secondary property sales at a fast-moving startup.</p>
-          <ul>
-            <li>Ran Meta ads on Facebook and Instagram to bring in buyer leads for property listings.</li>
-            <li>Qualified and followed up those leads, worked with clients and kept the sales pipeline up to date.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="job" data-reveal>
-        <div class="when">Jan 2025 – Jun 2025</div>
-        <div>
-          <h3>Pixel Elevate<span>Founder, Meta ads and web design agency</span></h3>
-          <p>My own agency for local businesses. I found every client myself with cold calls, cold DMs and cold email, and handled sales, pricing, delivery and payments.</p>
-          <ul>
-            <li>Ran Meta ads on Facebook and Instagram for chiropractors to bring in new patients: targeting, ad copy and creative, and lead follow-up.</li>
-            <li>Sold websites on a monthly subscription instead of a big upfront price, so clients stayed on.</li>
-            <li>Built sites with local SEO that ranked at the top of Google Maps.</li>
-            <li>Sold a Google review tool and a missed-call text-back system to the same clients.</li>
-          </ul>
-          <ul class="niches" aria-label="Who I sold to"><li>Chiropractors</li><li>Dentists</li><li>Doctors</li><li>Car detailers</li></ul>
-        </div>
-      </li>
-    </ol>
+<section class="scene-sec" id="experience" data-shape="helix" data-scale=".8" data-theme-section="cream">
+  <span class="big-num" data-speed=".18" aria-hidden="true">02</span>
+  <div class="wrap layer">
+    <div class="col">
+      <p class="eyebrow" data-reveal="fade">Experience</p>
+      <h2 class="display ttl" data-split>Where I've <em class="o">done it.</em></h2>
+      <ol class="jobs" reversed>
+        <li class="job" data-reveal>
+          <div class="when"><span class="now">Now</span> · since May 2026</div>
+          <div>
+            <h3>Rushin Heavn Media<span>GTM engineer</span></h3>
+            <p>A cold email agency. I run outbound campaigns for B2B clients going after US prospects, from building the list to handling replies.</p>
+            <ul>
+              <li>Took a client's hotel campaign into Canada and the UK by scraping Google Maps for new leads.</li>
+              <li>Run several client campaigns at once, including white-label campaigns for other agencies.</li>
+              <li>Use Clay, Apollo and Claude to research leads and personalise emails at scale.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job" data-reveal>
+          <div class="when">Jun 2025 – Dec 2025</div>
+          <div>
+            <h3>Truestate<span>PropTech intern</span></h3>
+            <p>Secondary property sales at a fast-moving startup.</p>
+            <ul>
+              <li>Ran Meta ads on Facebook and Instagram to bring in buyer leads for property listings.</li>
+              <li>Qualified and followed up those leads, worked with clients and kept the sales pipeline up to date.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job" data-reveal>
+          <div class="when">Jan 2025 – Jun 2025</div>
+          <div>
+            <h3>Pixel Elevate<span>Founder, Meta ads and web design agency</span></h3>
+            <p>My own agency for local businesses. I found every client myself with cold calls, cold DMs and cold email, and handled sales, pricing, delivery and payments.</p>
+            <ul>
+              <li>Ran Meta ads on Facebook and Instagram for chiropractors to bring in new patients: targeting, ad copy and creative, and lead follow-up.</li>
+              <li>Sold websites on a monthly subscription instead of a big upfront price, so clients stayed on.</li>
+              <li>Built sites with local SEO that ranked at the top of Google Maps.</li>
+              <li>Sold a Google review tool and a missed-call text-back system to the same clients.</li>
+            </ul>
+            <ul class="niches" aria-label="Who I sold to"><li>Chiropractors</li><li>Dentists</li><li>Doctors</li><li>Car detailers</li></ul>
+          </div>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
-<section class="sec" id="built" data-theme-section="dark">
-  <div class="wrap">
-    <div class="sec-head">
+<section id="built" data-shape="ring" data-theme-section="dark" data-hscroll>
+  <div class="h-pin layer">
+    <div class="wrap h-head">
       <div>
         <p class="eyebrow" data-reveal="fade">I build the product too</p>
         <h2 class="display" data-split>Then I <em class="o">ship it.</em></h2>
       </div>
-      <a class="btn" href="/#work" data-magnetic data-reveal>See them in 3D <span class="arr">→</span></a>
+      <div class="h-bar" aria-hidden="true"><i></i></div>
     </div>
-    <div class="built">
-      <a class="bcard tappy" href="/#tappy" data-tilt="8" data-cursor="Open" data-reveal>
+    <div class="h-track">
+      <a class="bcard tappy" href="/#tappy" data-tilt="8" data-cursor="Open">
         <span class="art"><svg viewBox="0 0 100 160" fill="none" stroke="#12110F" stroke-width="4"><rect x="8" y="4" width="84" height="152" rx="18"/><path d="M30 60v40M38 60v40M46 60v40M56 60v40M66 60v40M72 60v40"/></svg></span>
         <span class="arrow">→</span><span class="num">01 · iOS app</span>
         <h3>Tappy</h3><p>An iPhone app and its launch site at tappy.company, with a live demo that sells the app before it's out.</p>
       </a>
-      <a class="bcard sabri" href="/#sabri" data-tilt="8" data-cursor="Open" data-reveal style="--d:.1s">
+      <a class="bcard sabri" href="/#sabri" data-tilt="8" data-cursor="Open">
         <span class="art"><svg viewBox="0 0 160 100" fill="none" stroke="#12110F" stroke-width="4"><rect x="4" y="14" width="96" height="58"/><path d="M100 34h32l20 20v18h-52z"/><circle cx="34" cy="80" r="11"/><circle cx="126" cy="80" r="11"/></svg></span>
         <span class="arrow">→</span><span class="num">02 · Website + ops</span>
         <h3>Sabri Logistics</h3><p>A transport company's website and the staff app that sends every customer their receipt on WhatsApp.</p>
       </a>
-      <a class="bcard localio" href="/#localio" data-tilt="8" data-cursor="Open" data-reveal style="--d:.2s">
+      <a class="bcard localio" href="/#localio" data-tilt="8" data-cursor="Open">
         <span class="art"><svg viewBox="0 0 160 110" fill="none" stroke="#12110F" stroke-width="4"><rect x="4" y="4" width="152" height="102" rx="8"/><path d="M4 24h152M20 44h60v30H20zM96 44h44v46H96z"/></svg></span>
         <span class="arrow">→</span><span class="num">03 · For local businesses</span>
         <h3>Localio</h3><p>The websites I used to sell by hand, now built by AI in 60 seconds for any local business.</p>
+      </a>
+      <a class="h-card" href="/#work" data-cursor="Home" style="text-decoration:none">
+        <span class="eyebrow">Want the full show?</span>
+        <div><h3>See them rebuilt <em class="o">in 3D.</em></h3><p>The home page builds each product out of cubes as you scroll.</p></div>
       </a>
     </div>
   </div>
 </section>
 
-<section class="icontact" id="contact" data-theme-section="dark">
-  <div class="wrap">
-    <p class="eyebrow" data-reveal="fade">Contact</p>
-    <h2 class="display" data-split>Need more leads <em class="o">coming in?</em></h2>
-    <p class="intro" data-reveal style="margin-top:24px;color:var(--mute);max-width:34em">Email me and tell me who you're trying to reach, by email, ads or both. I'll reply, obviously.</p>
-    <div class="row">
-      <a class="mailbig" href="mailto:kartiknagani17@gmail.com" data-reveal>kartiknagani17@gmail.com <span class="arr">↗</span></a>
-      <ul class="links" data-reveal>
+<section class="scene-sec" id="contact" data-shape="text:@" data-scale=".8" data-theme-section="dark">
+  <div class="wrap layer">
+    <div class="col">
+      <p class="eyebrow" data-reveal="fade">Contact</p>
+      <h2 class="display ttl" data-split style="font-size:clamp(3.4rem,7.4vw,7.4rem)">Need more leads <em class="o">coming in?</em></h2>
+      <p class="body" data-reveal style="color:var(--mute)">Email me and tell me who you're trying to reach, by email, ads or both. I'll reply, obviously.</p>
+      <a class="mailbig" href="mailto:kartiknagani17@gmail.com" data-reveal style="margin-top:36px">kartiknagani17@gmail.com <span class="arr">↗</span></a>
+      <ul class="links" data-reveal style="margin-top:40px">
         <li><a href="https://www.linkedin.com/in/kartik-nagani-a908b21b9/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
         <li><a href="/gtm/Kartik_Nagani_GTM_Resume.pdf" download>Resume (PDF) ↓</a></li>
         <li><a href="/">Back to home ←</a></li>
@@ -200,84 +210,9 @@
 </section>
 </main>
 
-<footer class="foot"><div class="wrap"><span>© 2026 Kartik Nagani</span><span>Based in India. Working with clients in the US, Canada and the UK.</span><a href="/ai">See the AI side →</a></div></footer>
+<footer class="foot layer"><div class="wrap"><span>© 2026 Kartik Nagani</span><span>Based in India. Working with clients in the US, Canada and the UK.</span><a href="/ai">See the AI side →</a></div></footer>
 
-<script type="module" src="/assets/motion.js?v=1"></script>
-<script type="module">
-import * as THREE from '/assets/three.module.min.js';
-const canvas=document.getElementById('globe');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let renderer;
-try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){canvas.remove();}
-if(renderer){
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(30,1,.1,100);
-camera.position.set(0,0,10.6);
-const R=2;
-const world=new THREE.Group();scene.add(world);
-function vec(lat,lon,r=R){const phi=(90-lat)*Math.PI/180,th=(lon+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(th),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(th));}
-world.add(new THREE.Mesh(new THREE.SphereGeometry(R*.995,64,48),new THREE.MeshBasicMaterial({color:'#1D1B18'})));
-const rim=new THREE.Mesh(new THREE.RingGeometry(R*1.0,R*1.014,128),new THREE.MeshBasicMaterial({color:'#3A3631'}));scene.add(rim);
-const dc=document.createElement('canvas');dc.width=dc.height=64;const g=dc.getContext('2d');g.beginPath();g.arc(32,32,28,0,7);g.fillStyle='#fff';g.fill();
-const dotTex=new THREE.CanvasTexture(dc);
-const pts=await fetch('/gtm/land.json').then(r=>r.json()).catch(()=>[]);
-const lp=new Float32Array(pts.length/2*3);
-for(let i=0;i<pts.length;i+=2){const v=vec(pts[i],pts[i+1],R*1.002);lp.set([v.x,v.y,v.z],i/2*3);}
-const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(lp,3));
-world.add(new THREE.Points(lg,new THREE.PointsMaterial({color:'#CFC6B4',size:.042,map:dotTex,alphaTest:.5,sizeAttenuation:true})));
-const home=[21.17,72.83];
-const dests=[[40.71,-74.0],[43.65,-79.38],[51.5,-0.12],[41.88,-87.63],[34.05,-118.24],[32.78,-96.8],[49.28,-123.12],[53.48,-2.24],[25.76,-80.19],[47.6,-122.33],[45.5,-73.57],[39.74,-104.99]];
-const homeDot=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),new THREE.MeshBasicMaterial({color:'#E4572E'}));
-homeDot.position.copy(vec(...home,R*1.01));world.add(homeDot);
-const palette=['#E4572E','#E8B23A','#EDE6D8'];
-const routes=dests.map((d,i)=>{
-  const a=vec(...home),b=vec(...d);const dist=a.distanceTo(b);
-  const mid=a.clone().add(b).multiplyScalar(.5).normalize().multiplyScalar(R+dist*.3);
-  const c1=a.clone().lerp(mid,.66).normalize().multiplyScalar(R+dist*.22);
-  const c2=b.clone().lerp(mid,.66).normalize().multiplyScalar(R+dist*.22);
-  const curve=new THREE.CubicBezierCurve3(a,c1,c2,b);const P=curve.getPoints(90);
-  const geo=new THREE.BufferGeometry().setFromPoints(P);geo.setDrawRange(0,0);
-  const color=palette[i%3];
-  world.add(new THREE.Line(geo,new THREE.LineBasicMaterial({color,transparent:true,opacity:.9})));
-  const env=new THREE.Mesh(new THREE.SphereGeometry(.04,12,8),new THREE.MeshBasicMaterial({color}));world.add(env);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(.04,.06,32),new THREE.MeshBasicMaterial({color,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
-  ring.position.copy(vec(...d,R*1.006));ring.lookAt(vec(...d,R*2));world.add(ring);
-  const end=new THREE.Mesh(new THREE.SphereGeometry(.03,12,8),new THREE.MeshBasicMaterial({color}));end.position.copy(vec(...d,R*1.006));world.add(end);
-  return {curve,geo,env,ring,n:P.length,delay:i*.55,period:4.2+(i%4)*.35};
-});
-let rotY=-2.1,rotX=.62,vel=reduce?0:.0016,dragging=false,lx=0,ly=0;
-canvas.addEventListener('pointerdown',e=>{dragging=true;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener('pointermove',e=>{if(!dragging)return;rotY+=(e.clientX-lx)*.006;rotX=THREE.MathUtils.clamp(rotX+(e.clientY-ly)*.004,-.6,1.1);vel=(e.clientX-lx)*.0006;lx=e.clientX;ly=e.clientY;});
-const up=()=>{dragging=false;};canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
-function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-new ResizeObserver(size).observe(canvas);size();
-let visible=true;new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(canvas);
-let t0=null;const go=()=>{t0=performance.now();};
-if(window.KN&&KN.started)go();else document.addEventListener('kn:ready',go,{once:true});
-canvas.style.opacity=0;
-function frame(now){
-  requestAnimationFrame(frame);
-  if(!visible||t0===null)return;
-  const t=(now-t0)/1000;
-  const sy=window.KN?Math.min(1,KN.y/innerHeight):0;
-  if(!dragging){const target=-1.78+(reduce?0:.55*Math.sin(t*.13))+sy*1.4;vel*=.94;rotY+=vel+(target-rotY)*.012;rotX+=(.62-rotX)*.01;}
-  world.rotation.set(rotX,rotY,0);
-  const k=reduce?1:Math.min(1,t/1.8),e=1-Math.pow(1-k,4);
-  const sc=.6+.4*e;world.scale.setScalar(sc);rim.scale.setScalar(sc);
-  world.rotation.y+=(1-e)*-2.5;
-  canvas.style.opacity=e;
-  for(const r of routes){
-    const lt=t-1-r.delay;if(lt<0){r.env.visible=false;r.ring.visible=false;continue;}
-    const ph=(lt%r.period)/r.period;const draw=Math.min(1,ph/.45);const erase=ph>.7?Math.min(1,(ph-.7)/.3):0;
-    const start=Math.floor(erase*r.n),count=Math.max(0,Math.floor(draw*r.n)-start);r.geo.setDrawRange(start,count);
-    r.env.visible=draw<1&&draw>0;if(r.env.visible)r.env.position.copy(r.curve.getPoint(draw));
-    const rp=ph>.45&&ph<.85?(ph-.45)/.4:-1;r.ring.visible=rp>=0;if(rp>=0){r.ring.scale.setScalar(1+rp*3.5);r.ring.material.opacity=1-rp;}
-  }
-  renderer.render(scene,camera);
-}
-requestAnimationFrame(frame);
-}
-</script>
+<script type="module" src="/assets/motion.js?v=2"></script>
+<script type="module" src="/assets/swarm.js?v=2"></script>
 </body>
 </html>
